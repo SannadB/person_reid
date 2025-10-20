@@ -1,7 +1,5 @@
 # Person Re-Identification System
 
-![Demo GIF](demo.gif) *(Add your demo video screenshot here)*
-
 A robust **multi-modal person re-identification system** that combines **body appearance**, **face recognition**, **pose estimation**, and **temporal tracking** for accurate person matching across camera views and time.
 
 ## 🚀 Features
@@ -12,7 +10,6 @@ A robust **multi-modal person re-identification system** that combines **body ap
 - **SQLite Database**: Stores person profiles with embeddings and metadata
 - **Quality-Aware Processing**: Face quality assessment for reliable matching
 - **Real-time Visualization**: Live video processing with detailed annotations
-- **Statistics Dashboard**: Comprehensive person tracking analytics
 
 ## 📊 Architecture
 
@@ -73,21 +70,6 @@ reid.run_on_video('input.mp4', 'output.mp4')
 reid.get_person_statistics()
 ```
 
-### Advanced Usage
-```python
-# Custom thresholds
-reid = PersonReIDSystem(
-    yolo_model='yolov8n.pt',
-    reid_threshold=0.55,  # Stricter matching
-    db_path='custom.db'
-)
-
-# Process frame-by-frame
-frame = cv2.imread('frame.jpg')
-annotated = reid.process_frame(frame)
-cv2.imshow('Result', annotated)
-```
-
 ## 🗄️ Database Schema
 
 ### `persons` Table
@@ -126,17 +108,6 @@ cv2.imshow('Result', annotated)
 - **Face**: Euclidean distance (face_recognition encodings)
 - **Pose**: Weighted Euclidean (upper body emphasis)
 
-## 📈 Performance Metrics
-
-| Feature | Model | Speed | Accuracy |
-|---------|--------|--------|----------|
-| Detection | YOLOv8n | 30+ FPS | 95%+ mAP |
-| Body ReID | ResNet50 | Real-time | 85-90% |
-| Face Recog | dlib/CNN | Real-time | 98%+ |
-| Pose Est. | MediaPipe | Real-time | 95%+ |
-
-*Tested on RTX 3060 / i7-12700K*
-
 ## 🖼️ Output Visualization
 
 - **Green Box**: Re-identified person
@@ -144,53 +115,3 @@ cv2.imshow('Result', annotated)
 - **Labels**: `PERSON_XXXX (Match: 0.XX)` + track ID + face quality
 - **Frame Counter**: Processing progress
 
-## 🔍 Database Queries
-
-```sql
--- Top 10 most frequent persons
-SELECT person_uuid, appearance_count 
-FROM persons 
-ORDER BY appearance_count DESC 
-LIMIT 10;
-
--- Recent embeddings with faces
-SELECT p.person_uuid, e.timestamp, e.face_quality
-FROM persons p
-JOIN embeddings e ON p.person_uuid = e.person_uuid
-WHERE e.face_encoding IS NOT NULL
-ORDER BY e.timestamp DESC
-LIMIT 50;
-```
-
-## 🚀 Extensions
-
-1. **Multi-Camera Support**: Synchronize across camera feeds
-2. **Clothing Change Handling**: Add clothing feature extraction
-3. **Age/Gender Estimation**: Integrate additional attributes
-4. **API Server**: Flask/FastAPI endpoint for real-time processing
-5. **Web Dashboard**: Visualize person gallery and statistics
-
-## 📦 Dependencies
-
-```bash
-pip install ultralytics opencv-python torch torchvision
-pip install face-recognition mediapipe scipy numpy
-pip install sqlite3  # Usually pre-installed
-```
-
-**GPU Recommended**: CUDA-enabled PyTorch for ResNet50 inference
-
-## ⚠️ Limitations
-
-- **Face Quality**: Requires reasonably frontal faces
-- **Occlusion**: Heavy occlusion reduces accuracy
-- **Lighting**: Extreme lighting changes affect embeddings
-- **Pose Variation**: Extreme poses challenge pose matching
-
-
-## 🙏 Acknowledgments
-
-- **Ultralytics**: YOLOv8 implementation
-- **face_recognition**: Face encoding library
-- **MediaPipe**: Pose estimation
-- **PyTorch**: Deep learning framework
